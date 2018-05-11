@@ -27,3 +27,18 @@ Once mirroring is set up…
 ```ruby
 Slide.all.each{ |s| if s.drop.attached?; b = s.drop.blob; s.drop.attach(io: StringIO.new(b.download), filename: b.filename.to_s, content_type: "image/jpg"); end }
 ```
+
+## Migrate from old portfolio
+
+```ruby
+IMAGE_DIR = "/Users/roop/rails/portfolio/app/assets/images/slide/image"
+
+# singly
+s = Slide.find(375)
+p = File.join(IMAGE_DIR, s.id.to_s, s.legacy_image)
+File.exist? p
+s.image.attach(io: File.open(p), filename: File.basename(p), content_type: "image/jpg")
+
+# batch
+Slide.order(id: :desc).limit(5).each{|s| p = File.join(IMAGE_DIR, s.id.to_s, s.legacy_image); s.image.attach(io: File.open(p), filename: File.basename(p), content_type: "image/jpg") if File.exist?(p) }
+```
