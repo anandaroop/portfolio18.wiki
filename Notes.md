@@ -40,5 +40,5 @@ File.exist? p
 s.image.attach(io: File.open(p), filename: File.basename(p), content_type: "image/jpg")
 
 # batch
-Slide.order(id: :desc).limit(5).each{|s| p = File.join(IMAGE_DIR, s.id.to_s, s.legacy_image); s.image.attach(io: File.open(p), filename: File.basename(p), content_type: "image/jpg") if File.exist?(p) }
+Slide.order(id: :desc).limit(5).each{|s| p = File.join(IMAGE_DIR, s.id.to_s, "large", s.legacy_image); s.image.attach(io: File.open(p), filename: File.basename(p), content_type: "image/jpg") if File.exist?(p) }
 ```
