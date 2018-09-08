@@ -42,3 +42,18 @@ s.image.attach(io: File.open(p), filename: File.basename(p), content_type: "imag
 # batch
 Slide.order(id: :desc).limit(5).each{|s| p = File.join(IMAGE_DIR, s.id.to_s, "large", s.legacy_image); s.image.attach(io: File.open(p), filename: File.basename(p), content_type: "image/jpg") if File.exist?(p) }
 ```
+
+## Using AWS CLI
+
+```sh
+foreman run aws s3 ls # foreman to use AWS creds from .env
+
+# list files
+foreman run aws s3 ls s3://anandarooproy-portfolio18-staging
+
+# delete a file
+foreman run aws s3 rm s3://anandarooproy-portfolio18-staging/zCwZ2hX11eXe1QD1DzWaUNka
+
+# delete ALL files (leaving just the empty bucket in place)
+foreman run aws s3 rm --recursive s3://anandarooproy-portfolio18-staging
+```
