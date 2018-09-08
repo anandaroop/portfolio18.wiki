@@ -58,8 +58,3 @@ foreman run aws s3 rm s3://anandarooproy-portfolio18-staging/zCwZ2hX11eXe1QD1DzW
 foreman run aws s3 rm --recursive s3://anandarooproy-portfolio18-staging
 ```
 
-# Starting the server
-
-```
-fs # to run Procfile.dev
-```
