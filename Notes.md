@@ -20,6 +20,9 @@ psql> alter schema portfolio_development rename to public;
 
 # ActiveStorage
 
+- run `rake -T images` to see alternatives to below
+- run `foreman run rake -T images:whatever` to use the correct ActiveStorage configuration
+
 ## Mirror existing attachments
 
 Once mirroring is set up…
@@ -57,4 +60,3 @@ foreman run aws s3 rm s3://anandarooproy-portfolio18-staging/zCwZ2hX11eXe1QD1DzW
 # delete ALL files (leaving just the empty bucket in place)
 foreman run aws s3 rm --recursive s3://anandarooproy-portfolio18-staging
 ```
-
